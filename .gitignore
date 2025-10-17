@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependencies
+node_modules/
+
+# Build
+/dist
+/build
+.out
+.next
+
+# Environment
+.env
+.env.*
+
+# misc
+*.swp
