@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# shellcheck shell=sh
+
+if [ "${HUSKY:-1}" = "0" ]; then
+  exit 0
+fi
+
+pnpm commitlint --edit "$1"
