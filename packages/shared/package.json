@@ -1,0 +1,32 @@
+{
+  "name": "@fullstack/shared",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./env": {
+      "require": "./dist/env.js",
+      "import": "./dist/env.js",
+      "types": "./dist/env.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "clean": "tsc -b tsconfig.json --clean",
+    "lint": "eslint --max-warnings=0 src --ext .ts",
+    "test": "echo \"No tests defined for @fullstack/shared yet\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "zod": "^3.22.4"
+  }
+}
