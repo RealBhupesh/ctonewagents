@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+backend/logs/
+
+# Build outputs
+dist/
+backend/dist/
+frontend/dist/
+
+# Runtime data
+backend/data/attachments.json
+backend/data/webhooks.json
+backend/tmp/
+
+# Environment
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
