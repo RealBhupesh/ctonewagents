@@ -1,0 +1,16 @@
+{
+  "name": "binix-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static marketing site for Binix with Vercel deployment and analytics toggle.",
+  "scripts": {
+    "dev": "npx serve -l 3000 .",
+    "build": "node scripts/build.mjs",
+    "preview": "npx serve -l 3000 dist",
+    "start": "npx serve -l ${PORT:-3000} dist",
+    "test": "echo 'No tests yet'"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
