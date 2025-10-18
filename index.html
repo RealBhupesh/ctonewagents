@@ -15,6 +15,8 @@
     <header class="site-header">
       <div class="logo">binix<span>.</span></div>
       <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#services">Services</a>
         <a href="#solutions">Solutions</a>
         <a href="#case-studies">Case Studies</a>
@@ -70,25 +72,35 @@
 
       <section class="section about" id="about">
         <div class="section__header">
-          <span class="eyebrow">Our Thesis</span>
-          <h2>Technology is more than infrastructure—it's how brands make promises and keep them.</h2>
+          <span class="eyebrow">About</span>
+          <h2 id="about-heading">Technology should feel personal. Meet <span id="about-name">Alex Jordan</span>.</h2>
         </div>
-        <div class="about__grid">
-          <p>Founded at the intersection of design, data science, and engineering, Binix orchestrates full-stack product ecosystems that drive measurable outcomes. We architect future-ready platforms, meaningful interfaces, and compelling journeys across every touchpoint.</p>
-          <div class="about__pillars">
-            <div>
-              <h3>Co-creation</h3>
-              <p>Challenging assumptions together to prototype the next version of your business in days, not months.</p>
-            </div>
-            <div>
-              <h3>Precision Execution</h3>
-              <p>Technical excellence rooted in automated quality pipelines, observability, and performance tuning.</p>
-            </div>
-            <div>
-              <h3>Continuous Evolution</h3>
-              <p>Embedding experimentation, analytics, and agile roadmaps to keep experiences vibrant and relevant.</p>
-            </div>
+        <div class="about__person">
+          <div class="about__media">
+            <img id="about-avatar" src="assets/img/avatar.svg" alt="Portrait of Alex Jordan" width="320" height="320" loading="lazy" />
           </div>
+          <div class="about__content">
+            <p class="about__meta" id="about-title-location">Principal Engineer & Experience Architect — New York, USA</p>
+            <div id="about-bio"></div>
+            <ul class="about__links" id="about-links" aria-label="Personal links"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section skills-experience" id="skills">
+        <div class="section__header">
+          <span class="eyebrow">Skills & Experience</span>
+          <h2>What I work with and where I've been.</h2>
+        </div>
+        <div class="skills-experience__grid">
+          <section class="skills">
+            <h3 class="sr-only">Skills</h3>
+            <div id="skills-categories"></div>
+          </section>
+          <section class="experience">
+            <h3 class="sr-only">Experience</h3>
+            <ol class="timeline" id="experience-timeline" aria-label="Professional experience"></ol>
+          </section>
         </div>
       </section>
 
@@ -399,6 +411,7 @@
     </footer>
   </div>
 
+  <script src="assets/js/data.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
