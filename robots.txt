@@ -1,0 +1,5 @@
+# Robots.txt for Binix Studio
+User-agent: *
+Allow: /
+
+Sitemap: https://binix.studio/sitemap.xml
