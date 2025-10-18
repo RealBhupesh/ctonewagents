@@ -1,0 +1,16 @@
+{
+  "name": "Alex Carter",
+  "label": "Product Studio",
+  "headline": "Designing <span class=\"gradient\">intelligent experiences</span> for ambitious brands.",
+  "bio": "We blend creativity, strategy, and engineering to build human-centered digital ecosystems that perform at scale and evolve faster than the market.",
+  "avatar": "assets/img/avatar.svg",
+  "ctas": [
+    { "label": "View Impact", "href": "#case-studies", "variant": "primary" },
+    { "label": "Schedule a Discovery Call", "href": "#contact", "variant": "ghost" }
+  ],
+  "socials": [
+    { "platform": "GitHub", "url": "https://github.com/yourname" },
+    { "platform": "Twitter", "url": "https://twitter.com/yourname" },
+    { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/yourname" }
+  ]
+}
