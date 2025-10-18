@@ -15,6 +15,9 @@ if (yearEl) {
 actionable(() => {
   setupMenu();
   setupCarousel();
+  renderAbout();
+  renderSkillsExperience();
+  markRevealTargets();
   setupScrollAnimations();
   setupContactForm();
 });
@@ -139,20 +142,139 @@ function setupContactForm() {
   });
 }
 
-// mark elements for reveal
-const revealTargets = [
-  '.service-card',
-  '.solution-card',
-  '.case-card',
-  '.process__node',
-  '.insight-card',
-  '.tech__grid span',
-  '.testimonial-card',
-  '.contact__form'
-];
+function renderAbout() {
+  const data = window.profileData && window.profileData.about;
+  if (!data) return;
 
-revealTargets.forEach((selector) => {
-  document.querySelectorAll(selector).forEach((element) => {
-    element.dataset.reveal = '';
+  const nameEl = document.getElementById('about-name');
+  const avatarEl = document.getElementById('about-avatar');
+  const metaEl = document.getElementById('about-title-location');
+  const bioEl = document.getElementById('about-bio');
+  const linksEl = document.getElementById('about-links');
+
+  if (nameEl && data.name) {
+    nameEl.textContent = data.name;
+  }
+
+  if (avatarEl) {
+    if (data.avatar) avatarEl.src = data.avatar;
+    const altName = data.name || 'profile';
+    avatarEl.alt = `Portrait of ${altName}`;
+  }
+
+  if (metaEl) {
+    const title = data.title ? data.title : '';
+    const location = data.location ? data.location : '';
+    metaEl.textContent = [title, location].filter(Boolean).join(' — ');
+  }
+
+  if (bioEl && Array.isArray(data.bio)) {
+    bioEl.innerHTML = '';
+    data.bio.forEach((paragraph) => {
+      const p = document.createElement('p');
+      p.textContent = paragraph;
+      bioEl.appendChild(p);
+    });
+  }
+
+  if (linksEl && Array.isArray(data.links)) {
+    linksEl.innerHTML = '';
+    data.links.forEach((link) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = link.href;
+      a.textContent = link.label;
+      a.rel = 'noopener noreferrer';
+      if (/^https?:/i.test(link.href)) a.target = '_blank';
+      li.appendChild(a);
+      linksEl.appendChild(li);
+    });
+  }
+}
+
+function renderSkillsExperience() {
+  const profile = window.profileData || {};
+
+  const skillsEl = document.getElementById('skills-categories');
+  if (skillsEl && Array.isArray(profile.skills)) {
+    skillsEl.innerHTML = '';
+    profile.skills.forEach((group) => {
+      const section = document.createElement('section');
+      section.className = 'skill-category';
+
+      const title = document.createElement('h4');
+      title.className = 'skill-category__title';
+      title.textContent = group.category || 'Skills';
+
+      const badges = document.createElement('div');
+      badges.className = 'skill-badges';
+
+      (group.items || []).forEach((item) => {
+        const span = document.createElement('span');
+        span.className = 'skill-badge';
+        span.textContent = item;
+        badges.appendChild(span);
+      });
+
+      section.appendChild(title);
+      section.appendChild(badges);
+      skillsEl.appendChild(section);
+    });
+  }
+
+  const expEl = document.getElementById('experience-timeline');
+  if (expEl && Array.isArray(profile.experience)) {
+    expEl.innerHTML = '';
+    profile.experience.forEach((exp) => {
+      const li = document.createElement('li');
+      li.className = 'timeline__item';
+
+      const heading = document.createElement('h4');
+      heading.className = 'timeline__role';
+      const company = exp.company ? ` @ ${exp.company}` : '';
+      heading.textContent = `${exp.role || ''}${company}`.trim();
+
+      const meta = document.createElement('div');
+      meta.className = 'timeline__meta';
+      const time = document.createElement('time');
+      const start = exp.start || '';
+      const end = exp.end || 'Present';
+      time.setAttribute('datetime', `${start}-${end}`);
+      time.textContent = `${start} — ${end}`;
+      meta.appendChild(time);
+
+      li.appendChild(heading);
+      li.appendChild(meta);
+
+      if (exp.summary) {
+        const p = document.createElement('p');
+        p.className = 'timeline__summary';
+        p.textContent = exp.summary;
+        li.appendChild(p);
+      }
+
+      expEl.appendChild(li);
+    });
+  }
+}
+
+function markRevealTargets() {
+  const revealTargets = [
+    '.service-card',
+    '.solution-card',
+    '.case-card',
+    '.process__node',
+    '.insight-card',
+    '.tech__grid span',
+    '.testimonial-card',
+    '.contact__form',
+    '.skill-badge',
+    '.timeline__item'
+  ];
+
+  revealTargets.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((element) => {
+      element.dataset.reveal = '';
+    });
   });
-});
+}
