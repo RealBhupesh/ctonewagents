@@ -36,6 +36,37 @@ body {
   min-height: 100vh;
 }
 
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-150%);
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  z-index: 1000;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  transition: transform var(--transition);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Visible focus outlines */
+:where(a, button, [role="button"], input, select, textarea, .cta-button, .carousel__nav, .menu-toggle, .site-nav a):focus-visible {
+  outline: 3px solid var(--accent-3);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Offset anchor targets to account for sticky header */
+[id] {
+  scroll-margin-top: 96px;
+}
+
 .page-wrapper {
   position: relative;
   overflow: hidden;
@@ -300,6 +331,8 @@ main {
 .section {
   max-width: var(--max-width);
   margin: 0 auto 6rem;
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
 }
 
 .section__header {
