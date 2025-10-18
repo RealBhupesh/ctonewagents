@@ -1,37 +1,75 @@
+// Main entry: lightweight module with dynamic imports for heavier features
 const nav = document.querySelector('.site-nav');
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelectorAll('.site-nav a');
 const yearEl = document.getElementById('year');
-const carouselViewport = document.querySelector('.carousel__viewport');
-const prevBtn = document.querySelector('.carousel__nav--prev');
-const nextBtn = document.querySelector('.carousel__nav--next');
 const contactForm = document.querySelector('.contact__form');
 const formNote = document.querySelector('.form-note');
+const skipLink = document.querySelector('.skip-link');
+const mainContent = document.getElementById('main-content');
+
+const prefersReducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = !!prefersReducedMotionMQ?.matches;
 
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-actionable(() => {
-  setupMenu();
-  setupCarousel();
-  setupScrollAnimations();
-  setupContactForm();
-});
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 
-function actionable(cb) {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', cb);
-  } else {
-    cb();
+function init() {
+  setupMenu();
+  setupContactForm();
+  setupSkipLink();
+  markRevealTargets();
+
+  // Dynamically import carousel if present
+  if (document.querySelector('.carousel__viewport')) {
+    import('./carousel.js').then(({ setupCarousel }) => {
+      setupCarousel({ reducedMotion });
+    }).catch(() => {});
   }
+
+  // Defer reveal animations to idle to improve LCP; skip if reduced motion
+  const startReveal = () => {
+    if (reducedMotion) {
+      // If reduced motion, just reveal immediately without importing module
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('revealed'));
+      return;
+    }
+    import('./reveal.js').then(({ setupScrollAnimations }) => {
+      setupScrollAnimations({ reducedMotion });
+    }).catch(() => {});
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(startReveal, { timeout: 1500 });
+  } else {
+    setTimeout(startReveal, 0);
+  }
+}
+
+function setupSkipLink() {
+  if (!skipLink || !mainContent) return;
+  skipLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Ensure main is programmatically focusable and focused
+    if (!mainContent.hasAttribute('tabindex')) {
+      mainContent.setAttribute('tabindex', '-1');
+    }
+    mainContent.focus({ preventScroll: true });
+    mainContent.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
 }
 
 function setupMenu() {
   if (!menuToggle || !nav) return;
 
   const closeMenu = () => nav.classList.remove('open');
-
   const mediaQuery = window.matchMedia('(max-width: 960px)');
 
   const syncState = () => {
@@ -79,46 +117,6 @@ function setupMenu() {
   syncState();
 }
 
-function setupCarousel() {
-  if (!carouselViewport || !prevBtn || !nextBtn) return;
-
-  const cardWidth = () => carouselViewport.querySelector('.case-card')?.offsetWidth || 320;
-
-  prevBtn.addEventListener('click', () => {
-    carouselViewport.scrollBy({ left: -cardWidth() - 24, behavior: 'smooth' });
-  });
-
-  nextBtn.addEventListener('click', () => {
-    carouselViewport.scrollBy({ left: cardWidth() + 24, behavior: 'smooth' });
-  });
-}
-
-function setupScrollAnimations() {
-  if (!('IntersectionObserver' in window)) return;
-
-  const revealables = document.querySelectorAll('[data-reveal]');
-
-  revealables.forEach((element, index) => {
-    element.style.setProperty('--reveal-delay', `${index * 60}ms`);
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(({ isIntersecting, target }) => {
-        if (isIntersecting) {
-          target.classList.add('revealed');
-          observer.unobserve(target);
-        }
-      });
-    },
-    {
-      threshold: 0.16,
-    }
-  );
-
-  revealables.forEach((element) => observer.observe(element));
-}
-
 function setupContactForm() {
   if (!contactForm) return;
 
@@ -126,6 +124,7 @@ function setupContactForm() {
     event.preventDefault();
 
     contactForm.classList.add('form--submitted');
+    contactForm.setAttribute('aria-busy', 'true');
 
     if (formNote) {
       formNote.textContent = 'Thank you! We will be in touch shortly.';
@@ -136,23 +135,29 @@ function setupContactForm() {
       submitButton.disabled = true;
       submitButton.textContent = 'Message Sent ✓';
     }
+
+    // Simulate async complete, then mark not busy for screen readers
+    setTimeout(() => {
+      contactForm.setAttribute('aria-busy', 'false');
+    }, 300);
   });
 }
 
-// mark elements for reveal
-const revealTargets = [
-  '.service-card',
-  '.solution-card',
-  '.case-card',
-  '.process__node',
-  '.insight-card',
-  '.tech__grid span',
-  '.testimonial-card',
-  '.contact__form'
-];
+function markRevealTargets() {
+  const revealTargets = [
+    '.service-card',
+    '.solution-card',
+    '.case-card',
+    '.process__node',
+    '.insight-card',
+    '.tech__grid span',
+    '.testimonial-card',
+    '.contact__form',
+  ];
 
-revealTargets.forEach((selector) => {
-  document.querySelectorAll(selector).forEach((element) => {
-    element.dataset.reveal = '';
+  revealTargets.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((element) => {
+      element.dataset.reveal = '';
+    });
   });
-});
+}

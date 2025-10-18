@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <div class="page-wrapper">
     <header class="site-header">
       <div class="logo">binix<span>.</span></div>
@@ -22,14 +23,14 @@
         <a href="#contact">Contact</a>
       </nav>
       <a class="cta-button" href="#contact">Let's Innovate</a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-controls="site-navigation">
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" id="top">
         <div class="hero__content">
           <span class="badge">Next-gen IT Studio</span>
@@ -55,8 +56,8 @@
           </div>
         </div>
         <div class="hero__visual">
-          <div class="orb"></div>
-          <div class="grid"></div>
+          <div class="orb" aria-hidden="true"></div>
+          <div class="grid" aria-hidden="true"></div>
           <div class="card card--top">
             <h3>Realtime Insights</h3>
             <p>Adaptive dashboards mapping performance and experience in a single view.</p>
@@ -357,7 +358,7 @@
               </li>
             </ul>
           </div>
-          <form class="contact__form" aria-label="Contact form">
+          <form class="contact__form" aria-label="Contact form" aria-describedby="form-note">
             <div class="input-group">
               <label for="name">Full Name</label>
               <input id="name" type="text" name="name" placeholder="Alex Jordan" required>
@@ -381,7 +382,7 @@
               <textarea id="message" name="message" rows="4" placeholder="Tell us about your future vision..." required></textarea>
             </div>
             <button type="submit" class="submit">Send Message</button>
-            <p class="form-note">We respond within 48 hours. This form uses a secure, encrypted channel.</p>
+            <p class="form-note" id="form-note" role="status" aria-live="polite">We respond within 48 hours. This form uses a secure, encrypted channel.</p>
           </form>
         </div>
       </section>
@@ -399,6 +400,6 @@
     </footer>
   </div>
 
-  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
