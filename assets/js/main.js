@@ -122,19 +122,175 @@ function setupScrollAnimations() {
 function setupContactForm() {
   if (!contactForm) return;
 
-  contactForm.addEventListener('submit', (event) => {
+  const statusEl = document.getElementById('form-status');
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+
+  const z = window.z;
+  const schema = z
+    ? z.object({
+        name: z.string().min(2, 'Please enter your full name.'),
+        email: z
+          .string()
+          .email('Please enter a valid email address.'),
+        topic: z.enum([
+          'Product Acceleration',
+          'Automation & Data',
+          'Experience Design',
+          'Innovation Residency',
+        ], {
+          invalid_type_error: 'Please select a project focus.',
+          required_error: 'Please select a project focus.',
+        }),
+        message: z.string().min(10, 'Please provide a bit more detail (at least 10 characters).'),
+        website: z.string().max(0).optional().or(z.literal('')),
+      })
+    : null;
+
+  const setFieldError = (field, message) => {
+    const input = contactForm.querySelector(`[name="${field}"]`);
+    const errorEl = document.getElementById(`${field}-error`);
+    if (input) {
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        if (errorEl) errorEl.textContent = message;
+      } else {
+        input.removeAttribute('aria-invalid');
+        if (errorEl) errorEl.textContent = '';
+      }
+    }
+  };
+
+  const clearAllErrors = () => {
+    ['name', 'email', 'topic', 'message'].forEach((f) => setFieldError(f, ''));
+  };
+
+  const serializeForm = (form) => {
+    const data = Object.fromEntries(new FormData(form).entries());
+    return {
+      name: (data.name || '').trim(),
+      email: (data.email || '').trim(),
+      topic: (data.topic || '').trim(),
+      message: (data.message || '').trim(),
+      website: (data.website || '').trim(), // honeypot
+    };
+  };
+
+  const showStatus = (msg, type) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg || '';
+    statusEl.dataset.type = type || '';
+  };
+
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    clearAllErrors();
 
-    contactForm.classList.add('form--submitted');
+    const payload = serializeForm(contactForm);
 
-    if (formNote) {
-      formNote.textContent = 'Thank you! We will be in touch shortly.';
+    // Client-side validation
+    if (schema) {
+      const result = schema.safeParse(payload);
+      if (!result.success) {
+        const fieldErrors = result.error.formErrors.fieldErrors || {};
+        Object.keys(fieldErrors).forEach((k) => {
+          const message = fieldErrors[k] && fieldErrors[k][0] ? fieldErrors[k][0] : 'Invalid value.';
+          setFieldError(k, message);
+        });
+        showStatus('Please fix the highlighted fields and try again.', 'error');
+        return;
+      }
+    } else {
+      // Fallback minimal validation if Zod not available
+      let bad = false;
+      if (!payload.name || payload.name.length < 2) {
+        setFieldError('name', 'Please enter your full name.');
+        bad = true;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
+        setFieldError('email', 'Please enter a valid email address.');
+        bad = true;
+      }
+      if (!payload.topic) {
+        setFieldError('topic', 'Please select a project focus.');
+        bad = true;
+      }
+      if (!payload.message || payload.message.length < 10) {
+        setFieldError('message', 'Please provide a bit more detail (at least 10 characters).');
+        bad = true;
+      }
+      if (bad) {
+        showStatus('Please fix the highlighted fields and try again.', 'error');
+        return;
+      }
     }
 
-    const submitButton = contactForm.querySelector('button[type="submit"]');
+    // Honeypot check: silently "succeed" to mislead bots
+    if (payload.website) {
+      showStatus('Thank you! We will be in touch shortly.', 'success');
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Message Sent ✓';
+      }
+      contactForm.reset();
+      return;
+    }
+
+    // Submit to API
+    showStatus('Sending…', 'loading');
+    contactForm.setAttribute('aria-busy', 'true');
     if (submitButton) {
       submitButton.disabled = true;
-      submitButton.textContent = 'Message Sent ✓';
+      submitButton.textContent = 'Sending…';
+    }
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          topic: payload.topic,
+          message: payload.message,
+          website: payload.website,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && data && data.success) {
+        showStatus(data.message || 'Thank you! We will be in touch shortly.', 'success');
+        if (formNote) {
+          formNote.textContent = 'Thank you! We will be in touch shortly.';
+        }
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Message Sent ✓';
+        }
+        contactForm.reset();
+      } else {
+        // Handle errors
+        if (res.status === 429) {
+          showStatus(data.message || 'Too many submissions. Please try again later.', 'error');
+        } else if (data && data.errors) {
+          Object.keys(data.errors).forEach((k) => setFieldError(k, data.errors[k]));
+          showStatus(data.message || 'Please fix the highlighted fields and try again.', 'error');
+        } else {
+          showStatus(data.message || 'Something went wrong. Please try again later.', 'error');
+        }
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Send Message';
+        }
+      }
+    } catch (err) {
+      showStatus('Network error. Please try again later.', 'error');
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
+      }
+    } finally {
+      contactForm.removeAttribute('aria-busy');
     }
   });
 }
