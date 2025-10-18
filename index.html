@@ -15,10 +15,8 @@
     <header class="site-header">
       <div class="logo">binix<span>.</span></div>
       <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#case-studies">Case Studies</a>
-        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="cta-button" href="#contact">Let's Innovate</a>
@@ -36,7 +34,7 @@
           <h1>Designing intelligent experiences for ambitious brands.</h1>
           <p>Binix blends creativity, strategy, and engineering to build human-centered digital ecosystems that perform at scale and evolve faster than the market.</p>
           <div class="hero__actions">
-            <a href="#case-studies" class="primary">View Impact</a>
+            <a href="#projects" class="primary">View Projects</a>
             <a href="#contact" class="ghost">Schedule a Discovery Call</a>
           </div>
           <div class="stats">
@@ -70,26 +68,10 @@
 
       <section class="section about" id="about">
         <div class="section__header">
-          <span class="eyebrow">Our Thesis</span>
-          <h2>Technology is more than infrastructure—it's how brands make promises and keep them.</h2>
+          <span class="eyebrow">About</span>
+          <h2 id="about-title">About Bhupesh</h2>
         </div>
-        <div class="about__grid">
-          <p>Founded at the intersection of design, data science, and engineering, Binix orchestrates full-stack product ecosystems that drive measurable outcomes. We architect future-ready platforms, meaningful interfaces, and compelling journeys across every touchpoint.</p>
-          <div class="about__pillars">
-            <div>
-              <h3>Co-creation</h3>
-              <p>Challenging assumptions together to prototype the next version of your business in days, not months.</p>
-            </div>
-            <div>
-              <h3>Precision Execution</h3>
-              <p>Technical excellence rooted in automated quality pipelines, observability, and performance tuning.</p>
-            </div>
-            <div>
-              <h3>Continuous Evolution</h3>
-              <p>Embedding experimentation, analytics, and agile roadmaps to keep experiences vibrant and relevant.</p>
-            </div>
-          </div>
-        </div>
+        <div id="about-content" class="about__grid"></div>
       </section>
 
       <section class="section services" id="services">
@@ -186,47 +168,12 @@
         </div>
       </section>
 
-      <section class="section case-studies" id="case-studies">
+      <section class="section projects" id="projects">
         <div class="section__header">
-          <span class="eyebrow">Case Studies</span>
-          <h2>Designing bold futures with progressive partners.</h2>
+          <span class="eyebrow">Projects</span>
+          <h2>Selected work and experiments</h2>
         </div>
-        <div class="carousel" role="region" aria-label="Case study highlights">
-          <button class="carousel__nav carousel__nav--prev" aria-label="Previous case study">&#8592;</button>
-          <div class="carousel__viewport">
-            <article class="case-card">
-              <span class="case-card__tag">Fintech</span>
-              <h3>Reinvented digital banking journeys across 12 markets.</h3>
-              <p>We unified fragmented experiences with a modular platform, boosting conversion by 62% and reducing support tickets by 31% within three months.</p>
-              <ul>
-                <li>Global design system deployment</li>
-                <li>Realtime analytics fabric</li>
-                <li>Regulatory compliance automation</li>
-              </ul>
-            </article>
-            <article class="case-card">
-              <span class="case-card__tag">Healthtech</span>
-              <h3>AI-assisted patient engagement delivering precise care.</h3>
-              <p>Created an intelligent intake portal with conversational guidance, increasing patient satisfaction scores by 44% and reducing wait times.</p>
-              <ul>
-                <li>HIPAA-compliant cloud architecture</li>
-                <li>Conversational interface design</li>
-                <li>Predictive capacity planning</li>
-              </ul>
-            </article>
-            <article class="case-card">
-              <span class="case-card__tag">Retail</span>
-              <h3>Immersive commerce experiences tuned to every visitor.</h3>
-              <p>Implemented progressive personalization with dynamic storytelling, raising average order value by 2.3x and reducing bounce rates to single digits.</p>
-              <ul>
-                <li>Headless commerce migration</li>
-                <li>AR-enabled product explorations</li>
-                <li>Full-funnel experimentation</li>
-              </ul>
-            </article>
-          </div>
-          <button class="carousel__nav carousel__nav--next" aria-label="Next case study">&#8594;</button>
-        </div>
+        <div id="projects-grid" class="solutions__grid"></div>
       </section>
 
       <section class="section stats-lab" id="process">
@@ -392,7 +339,7 @@
       <p>Shaping intelligent experiences for the world’s boldest brands.</p>
       <div class="footer__links">
         <a href="#top">Back to top</a>
-        <a href="#services">Capabilities</a>
+        <a href="#projects">Capabilities</a>
         <a href="#contact">Engage</a>
       </div>
       <span class="footer__meta">© <span id="year"></span> Binix Studio. All rights reserved.</span>
@@ -400,5 +347,6 @@
   </div>
 
   <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/portfolio.js"></script>
 </body>
 </html>
