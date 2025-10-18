@@ -357,30 +357,42 @@
               </li>
             </ul>
           </div>
-          <form class="contact__form" aria-label="Contact form">
+          <form class="contact__form" aria-label="Contact form" novalidate>
+            <div class="visually-hidden" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+              <!-- Honeypot field to deter bots -->
+              <label for="website">Website</label>
+              <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-messages" role="status" aria-live="polite" id="form-status" style="min-height:1.25rem"></div>
+
             <div class="input-group">
               <label for="name">Full Name</label>
-              <input id="name" type="text" name="name" placeholder="Alex Jordan" required>
+              <input id="name" type="text" name="name" placeholder="Alex Jordan" aria-describedby="name-error" required>
+              <span class="input-error" id="name-error" role="alert" aria-live="polite"></span>
             </div>
             <div class="input-group">
               <label for="email">Email</label>
-              <input id="email" type="email" name="email" placeholder="you@company.com" required>
+              <input id="email" type="email" name="email" placeholder="you@company.com" aria-describedby="email-error" required>
+              <span class="input-error" id="email-error" role="alert" aria-live="polite"></span>
             </div>
             <div class="input-group">
               <label for="topic">Project Focus</label>
-              <select id="topic" name="topic" required>
+              <select id="topic" name="topic" aria-describedby="topic-error" required>
                 <option value="" disabled selected>Select one</option>
                 <option>Product Acceleration</option>
                 <option>Automation & Data</option>
                 <option>Experience Design</option>
                 <option>Innovation Residency</option>
               </select>
+              <span class="input-error" id="topic-error" role="alert" aria-live="polite"></span>
             </div>
             <div class="input-group">
               <label for="message">Opportunity Details</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell us about your future vision..." required></textarea>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your future vision..." aria-describedby="message-error" required></textarea>
+              <span class="input-error" id="message-error" role="alert" aria-live="polite"></span>
             </div>
-            <button type="submit" class="submit">Send Message</button>
+            <button type="submit" class="submit" aria-controls="form-status">Send Message</button>
             <p class="form-note">We respond within 48 hours. This form uses a secure, encrypted channel.</p>
           </form>
         </div>
@@ -399,6 +411,9 @@
     </footer>
   </div>
 
-  <script src="assets/js/main.js" defer></script>
+<!-- Zod (for client-side validation) -->
+<script src="https://cdn.jsdelivr.net/npm/zod@3.23.8/lib/index.umd.min.js" defer></script>
+<!-- App JS -->
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

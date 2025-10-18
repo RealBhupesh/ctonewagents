@@ -923,3 +923,34 @@ main {
     scroll-behavior: auto !important;
   }
 }
+
+/* Contact form enhancements */
+.contact__form .input-error {
+  display: block;
+  min-height: 1.1rem;
+  color: #fca5a5;
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.contact__form input[aria-invalid="true"],
+.contact__form select[aria-invalid="true"],
+.contact__form textarea[aria-invalid="true"] {
+  border-color: rgba(250, 100, 100, 0.8);
+  box-shadow: 0 0 0 2px rgba(250, 100, 100, 0.15);
+}
+
+.contact__form .submit[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.form-messages[data-type="loading"] {
+  color: var(--muted);
+}
+.form-messages[data-type="error"] {
+  color: #fca5a5;
+}
+.form-messages[data-type="success"] {
+  color: var(--accent-2);
+}
